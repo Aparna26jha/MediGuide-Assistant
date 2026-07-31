@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mediguide
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: FRONTEND_API_URL
+        value: http://127.0.0.1:8000
+      - key: DATA_DIR
+        value: /app/data
+      - key: CHROMA_PERSIST_DIR
+        value: /app/chroma_db
+      - key: API_PORT
+        value: 8000
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
